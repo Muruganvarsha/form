@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+
+    <style>
+        h1 {
+            color: brown;
+        }
+        .Gender, input[type="text"], select {
+            width: 80%;
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+        .Final {
+            background-color: pink;
+            border: solid;
+            border-radius: 15px;
+            width: 450px;
+            height: auto;
+            padding: 20px;
+        }
+        button {
+            padding: 10px;
+            width: 90%;
+            background-color: rgb(7, 240, 7);
+            border-radius: 15px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+
+<body>
+<center>
+    <form onsubmit="Formpage(event)">
+        <div class="Final">
+            <h1>Registration Form</h1>
+
+            <label>First Name:</label><br>
+            <input type="text" placeholder="Enter your first name" id="First"><br>
+
+            <label>Last Name:</label><br>
+            <input type="text" placeholder="Enter your last name" id="Last"><br>
+
+            <label>Email:</label><br>
+            <input type="text" placeholder="Enter your Email" id="Email"><br>
+
+            <label>Password:</label><br>
+            <input type="text" placeholder="Enter your Password" id="Password"><br>
+
+            <label>Re-type Password:</label><br>
+            <input type="text" placeholder="Enter your Confirm password" id="Password1"><br>
+
+            <label>Contact Number:</label><br>
+            <input type="text" placeholder="Enter your contact" id="contact"><br>
+
+            <label class="Gender">Gender:</label><br>
+            <select id="Gender">
+                <option value="">Select</option>
+                <option value="Female">Female</option>
+                <option value="Male">Male</option>
+                <option value ="Others">Others</option>
+            </select><br>
+
+            <button type="submit">Submit</button>
+        </div>
+    </form>
+</center>
+
+<script>
+    function Formpage(event) {
+        event.preventDefault();
+
+        let First = document.getElementById("First").value.trim();
+        let Last = document.getElementById("Last").value.trim();
+        let Email = document.getElementById("Email").value.trim();
+        let Password = document.getElementById("Password").value.trim();
+        let Password1 = document.getElementById("Password1").value.trim();
+        let contact = document.getElementById("contact").value.trim();
+
+        if (First === "") {
+            alert("Enter a valid First name");
+        }
+        else if (Last === "") {
+            alert("Enter a valid Last name");
+        }
+        else if (Email === "" || !Email.includes("@") || !Email.endsWith(".com")) {
+            alert("Enter a valid Email");
+        }
+        else if (Password === "" || Password.length < 6) {
+            alert("Password must be at least 6 characters");
+        }
+        else if (Password1 === "" || Password1 !== Password) {
+            alert("Confirm Password must match the Password");
+        }
+        else if (contact.length !== 10 || isNaN(contact)) {
+            alert("Enter a valid 10-digit contact number");
+        }
+        else {
+            alert("Form Submitted Successfully");
+        }
+    }
+</script>
+
+</body>
+</html>
